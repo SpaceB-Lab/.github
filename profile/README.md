@@ -32,36 +32,88 @@
 
 Apple M5 Max (128 GB), the same 4-bit model for every engine (oMLX runs its MLX 4-bit version). Tokens a second for everyone together.
 
+<p align="center">
+  <a href="https://spaceb.ai/models.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="mac-speed-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="mac-speed-light.svg">
+      <img src="mac-speed-dark.svg" alt="Qwen3.5-4B, 64 people at once: SpaceB 1,529 tok/s vs oMLX 794, 1.93x faster. Qwen3.5-9B, 32 people at once: SpaceB 1,101 tok/s vs oMLX 778, 1.41x faster. Qwen3.6 35B, 4 people at once, writing code: SpaceB 615 tok/s vs LM Studio 263, 2.3x faster." width="100%">
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary>Show the numbers</summary>
+
 | Model | People at once | SpaceB | Other engine | Gain |
 |:--|:-:|--:|--:|:-:|
-| **Qwen3.5-4B** | 64 | **1,529 tok/s** | 794 · oMLX | **1.93× faster** |
-| **Qwen3.5-9B** | 32 | **1,101 tok/s** | 778 · oMLX | **1.41× faster** |
-| **Qwen3.6 35B** · writing code | 4 | **615 tok/s** | 263 · LM Studio | **2.3× faster** |
+| Qwen3.5-4B | 64 | 1,529 tok/s | 794 · oMLX | 1.93× faster |
+| Qwen3.5-9B | 32 | 1,101 tok/s | 778 · oMLX | 1.41× faster |
+| Qwen3.6 35B · writing code | 4 | 615 tok/s | 263 · LM Studio | 2.3× faster |
+
+</details>
 
 ### Same server, same model, same questions
 
-NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter is better · median of 3 rounds, 3,072 answers per engine.
+NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter is better · median of 3 rounds. Every engine is the same vLLM server; SpaceB adds its request layer.
 
-| Model | SpaceB | vLLM 0.34 | Gain | Fully correct |
-|:--|--:|--:|:-:|:-:|
-| **Qwen3.6-35B-A3B** · FP8, with MTP | **11.2 s** | 30.0 s | **2.69× faster** | **99.4%** vs 90.2% |
-| **Gemma-4-26B-A4B** · FP8 | **9.3 s** | 63.2 s | **6.81× faster** | **94.3%** vs 85.8% |
+<p align="center">
+  <a href="https://spaceb.ai/models.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="gh200-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="gh200-light.svg">
+      <img src="gh200-dark.svg" alt="Qwen3.6-35B-A3B: SpaceB on vLLM 0.34 + MTP 11.2 s, 99.4% fully correct; vLLM 0.34 + MTP 30.0 s, 90.2%; vLLM 0.34 + MTP with an 850-token thinking budget 13.7 s, 85.9%. 2.69x faster. Gemma-4-26B-A4B: SpaceB on vLLM 0.34 9.3 s, 94.3%; vLLM 0.34 63.2 s, 85.8%; with an 850-token thinking budget 10.5 s, 72.6%. 6.81x faster." width="100%">
+    </picture>
+  </a>
+</p>
 
-With vLLM's 850-token thinking budget, SpaceB is still 1.22× faster on Qwen3.6-35B-A3B (99.4% vs 85.9% fully correct) and 1.13× faster on Gemma-4-26B-A4B (94.3% vs 72.6%). Every engine is the same vLLM server; SpaceB adds its request layer.
+<details>
+<summary>Show the numbers</summary>
+
+| Model | Engine | Seconds per person | Fully correct |
+|:--|:--|--:|--:|
+| Qwen3.6-35B-A3B · FP8 | SpaceB on vLLM 0.34 + MTP | 11.2 s | 99.4% |
+| | vLLM 0.34 + MTP | 30.0 s | 90.2% |
+| | vLLM 0.34 + MTP, 850-token thinking budget | 13.7 s | 85.9% |
+| Gemma-4-26B-A4B · FP8 | SpaceB on vLLM 0.34 | 9.3 s | 94.3% |
+| | vLLM 0.34 | 63.2 s | 85.8% |
+| | vLLM 0.34, 850-token thinking budget | 10.5 s | 72.6% |
+
+2.69× faster than vLLM on Qwen3.6-35B-A3B (1.22× faster than vLLM with a thinking budget) and 6.81× faster on Gemma-4-26B-A4B (1.13×). 3,072 answers per engine over 3 rounds.
+
+</details>
 
 ### Where we beat the official model
 
-Same questions, same grader. Only locked results, each re-read from the raw files.
+The official model on one side, ours on the other: same questions, same grader. Only locked results, each re-read from the raw files.
 
-| Model | Result | Official model | Test |
-|:--|:--|:--|:--|
-| **Qwen3.8-27B Honey** | **2.4× fewer wrong answers**: 14.8% wrong | 35.9% wrong | SimpleQA, 1,000 questions with a number for an answer |
-| **Qwen3.8-27B Honey** | Says “I don't know” on **81%** of questions | 59%, guesses instead | same test |
-| **Qwen3.8-27B Honey** | **87.9%** tool calls right | 85.5% | BFCL V4 non-live, 1,390 calls |
-| **Qwen3.6-35B-A3B** + SpaceB request layer | **99.1%** false premises caught | 47.6% on plain vLLM | NVIDIA GH200, 567 answers to questions built on a wrong fact |
-| **Gemma-4-26B-A4B** + SpaceB request layer | **88.5%** false premises caught | 40.4% on plain vLLM | NVIDIA GH200, 128 people at once |
+<p align="center">
+  <a href="https://spaceb.ai/models.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="official-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="official-light.svg">
+      <img src="official-dark.svg" alt="Qwen3.8-27B Honey: 2.4x fewer wrong answers, 14.8% vs 35.9%; 1.7x more accurate when it answers, 21% vs 12%; says I don't know on 81% vs 59%; 87.9% vs 85.5% tool calls right. Qwen3.6-35B-A3B with the SpaceB request layer: 99.4% vs 90.2% document answers fully correct; 99.1% vs 47.6% false premises caught. Gemma-4-26B-A4B with the SpaceB request layer: 94.3% vs 85.8% fully correct; 88.5% vs 40.4% false premises caught." width="100%">
+    </picture>
+  </a>
+</p>
 
-<sub>When it answers, Honey is right 21% of the time vs 12%. Right answers overall: Honey 4.0%, official 5.0%: Honey says it doesn't know instead of guessing. On BFCL's live set the two tie: 79.8% vs 79.4%.</sub>
+<sub>Right answers overall: Honey 4.0%, official 5.0%: Honey says it doesn't know instead of guessing. On BFCL's live set the two tie: 79.8% vs 79.4%. With vLLM's own thinking budget, official Qwen3.6-35B-A3B gets 85.9% fully correct.</sub>
+
+<details>
+<summary>Show the numbers</summary>
+
+| Model | Result | Ours | Official | Test |
+|:--|:--|--:|--:|:--|
+| Qwen3.8-27B Honey | Wrong answers (2.4× fewer) | 14.8% | 35.9% | SimpleQA, 1,000 questions with a number for an answer |
+| Qwen3.8-27B Honey | Right when it answers (1.7× more accurate) | 21% | 12% | same test |
+| Qwen3.8-27B Honey | Says “I don't know” instead of guessing | 81% | 59% | same test |
+| Qwen3.8-27B Honey | Tool calls right | 87.9% | 85.5% | BFCL V4 non-live, 1,390 calls |
+| Qwen3.6-35B-A3B + SpaceB request layer | Document answers fully correct | 99.4% | 90.2% | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
+| Qwen3.6-35B-A3B + SpaceB request layer | False premises caught | 99.1% | 47.6% | Same GH200 run · 567 answers to questions built on a wrong fact |
+| Gemma-4-26B-A4B + SpaceB request layer | Document answers fully correct | 94.3% | 85.8% | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
+| Gemma-4-26B-A4B + SpaceB request layer | False premises caught | 88.5% | 40.4% | NVIDIA GH200 · 128 people at once |
+
+</details>
 
 ### 🍯 Qwen3.8-27B Honey
 
@@ -80,7 +132,29 @@ ollama run hf.co/SpaceB-Lab/Qwen3.8-27B-Honey-GGUF:Q4_K_M
 
 ### Coming next
 
-**SpaceB Hive**: one private AI server for a whole team. &nbsp;**SpaceB Swarm**: several attempts at once; your tests pick the winner. &nbsp;**SpaceB for Cursor**: local models and test-checked fixes inside Cursor and Claude Code. &nbsp;**Honey 9B and 4B**: our fine-tunes for 16 GB Macs, coming soon.
+Something bigger and better is coming.
+
+<p align="center">
+  <a href="https://spaceb.ai/#contact">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="coming-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="coming-light.svg">
+      <img src="coming-dark.svg" alt="Something bigger and better is coming. SpaceB Hive: one private AI server for a whole team. SpaceB Swarm: several attempts at once, your tests pick the winner. SpaceB for Cursor: local models and test-checked fixes inside Cursor and Claude Code. Honey 9B and 4B: our fine-tunes for 16 GB Macs. All coming soon. Join the preview at spaceb.ai." width="100%">
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary>Show as text</summary>
+
+- **SpaceB Hive**: one private AI server for a whole team.
+- **SpaceB Swarm**: several attempts at once. Your tests pick the winner.
+- **SpaceB for Cursor**: local models and test-checked fixes inside Cursor and Claude Code.
+- **Honey 9B and 4B**: our fine-tunes for 16 GB Macs. Coming soon.
+
+[Join the preview →](https://spaceb.ai/#contact) Free during the preview · your files stay on your Mac.
+
+</details>
 
 <details>
 <summary><b>How we test</b></summary>
