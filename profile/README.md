@@ -45,7 +45,7 @@ Apple M5 Max (128 GB), the same 4-bit model for every engine (oMLX runs its MLX 
 <details>
 <summary>Show the numbers</summary>
 
-| Model | People at once | SpaceB writing | SpaceB code | SpaceB docs | Next-fastest engine | Its writing | Its code | Its docs || Avg |
+| Model | People at once | SpaceB writing | SpaceB code | SpaceB docs | Next-fastest engine | Its writing | Its code | Its docs | Avg |
 |:--|:-:|--:|--:|--:|:--|--:|--:|--:|:-:|
 | Qwen3.5-4B | 64 | 1,679 (1.99×) | 1,665 (2.00×) | 1,242 (1.76×) | oMLX | 845 | 834 | 704 | 1.93× |
 | Qwen3.5-9B | 32 | 1,268 (1.50×) | 1,225 (1.47×) | 809 (1.23×) | oMLX | 844 | 832 | 659 | 1.41× |
