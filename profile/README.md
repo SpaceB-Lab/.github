@@ -37,7 +37,7 @@ Apple M5 Max (128 GB), the same 4-bit model for every engine (oMLX runs its MLX 
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="mac-speed-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="mac-speed-light.svg">
-      <img src="mac-speed-dark.svg" alt="Qwen3.5-4B, 64 people at once: SpaceB writing 1,679, code 1,665, docs 1,242 tok/s vs oMLX 845, 834, 704; 1.93x faster on average. Qwen3.5-9B, 32 people at once: SpaceB writing 1,268, code 1,225, docs 809 tok/s vs oMLX 844, 832, 659; 1.41x faster on average. Qwen3.6 35B, 4 people at once: SpaceB writing 533, code 615, docs 470 tok/s vs LM Studio 232, 263, 201; 2.3x faster on average." width="100%">
+      <img src="mac-speed-dark.svg" alt="Qwen3.5-4B, 64 people at once: SpaceB writing 1,679, code 1,665, docs 1,242 tok/s vs oMLX 845, 834, 704; 1.93x faster on average. Qwen3.5-9B, 32 people at once: SpaceB writing 1,268, code 1,225, docs 809 tok/s vs oMLX 844, 832, 659; 1.41x faster on average. Qwen3.6 35B, 8 people at once: SpaceB writing 697, code 797, docs 772 tok/s vs oMLX 508, 493, 400; 1.62x faster on average." width="100%">
     </picture>
   </a>
 </p>
@@ -45,13 +45,13 @@ Apple M5 Max (128 GB), the same 4-bit model for every engine (oMLX runs its MLX 
 <details>
 <summary>Show the numbers</summary>
 
-| Model | People at once | SpaceB writing | SpaceB code | SpaceB docs | Next-fastest engine | Its writing | Its code | Its docs | Gain |
+| Model | People at once | SpaceB writing | SpaceB code | SpaceB docs | Next-fastest engine | Its writing | Its code | Its docs || Avg |
 |:--|:-:|--:|--:|--:|:--|--:|--:|--:|:-:|
 | Qwen3.5-4B | 64 | 1,679 (1.99×) | 1,665 (2.00×) | 1,242 (1.76×) | oMLX | 845 | 834 | 704 | 1.93× |
 | Qwen3.5-9B | 32 | 1,268 (1.50×) | 1,225 (1.47×) | 809 (1.23×) | oMLX | 844 | 832 | 659 | 1.41× |
-| Qwen3.6 35B | 4 | 533 (2.3×) | 615 (2.3×) | 470 (2.3×) | LM Studio | 232 | 263 | 201 | 2.3× |
+| Qwen3.6 35B | 8 | 697 (1.37×) | 797 (1.62×) | 772 (1.93×) | oMLX | 508 | 493 | 400 | 1.62× |
 
-Tokens a second for everyone together. The figure in brackets is how much faster SpaceB is than the next-fastest engine; Gain is the average of writing, code and documents.
+Tokens a second for everyone together. The figure in brackets is how much faster SpaceB is than the next-fastest engine; Avg is the average of writing, code and documents.
 
 </details>
 
