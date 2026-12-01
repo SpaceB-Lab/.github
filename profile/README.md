@@ -70,14 +70,14 @@ NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter i
 <details>
 <summary>Show the numbers</summary>
 
-| Model | Engine | Seconds per person | Fully correct |
-|:--|:--|--:|--:|
-| Qwen3.6-35B-A3B · FP8 | SpaceB on vLLM 0.34 + MTP | 11.2 s | 99.4% |
-| | vLLM 0.34 + MTP | 30.0 s | 90.2% |
-| | vLLM 0.34 + MTP, 850-token thinking budget | 13.7 s | 85.9% |
-| Gemma-4-26B-A4B · FP8 | SpaceB on vLLM 0.34 | 9.3 s | 94.3% |
-| | vLLM 0.34 | 63.2 s | 85.8% |
-| | vLLM 0.34, 850-token thinking budget | 10.5 s | 72.6% |
+| Model | Engine | Seconds per person | Fully correct | vs SpaceB |
+|:--|:--|--:|--:|:--|
+| Qwen3.6-35B-A3B · FP8 | SpaceB on vLLM 0.34 + MTP | 11.2 s | 99.4% | |
+| | vLLM 0.34 + MTP | 30.0 s | 90.2% | 2.69× slower, −9.2 pts |
+| | vLLM 0.34 + MTP, 850-token thinking budget | 13.7 s | 85.9% | 1.22× slower, −13.5 pts |
+| Gemma-4-26B-A4B · FP8 | SpaceB on vLLM 0.34 | 9.3 s | 94.3% | |
+| | vLLM 0.34 | 63.2 s | 85.8% | 6.81× slower, −8.5 pts |
+| | vLLM 0.34, 850-token thinking budget | 10.5 s | 72.6% | 1.13× slower, −21.7 pts |
 
 2.69× faster than vLLM on Qwen3.6-35B-A3B (1.22× faster than vLLM with a thinking budget) and 6.81× faster on Gemma-4-26B-A4B (1.13×). 3,072 answers per engine over 3 rounds.
 
@@ -102,16 +102,16 @@ The official model on one side, ours on the other: same questions, same grader. 
 <details>
 <summary>Show the numbers</summary>
 
-| Model | Result | Ours | Official | Test |
-|:--|:--|--:|--:|:--|
-| Qwen3.8-27B Honey | Wrong answers (2.4× fewer) | 14.8% | 35.9% | SimpleQA, 1,000 questions with a number for an answer |
-| Qwen3.8-27B Honey | Right when it answers (1.7× more accurate) | 21% | 12% | same test |
-| Qwen3.8-27B Honey | Says “I don't know” instead of guessing | 81% | 59% | same test |
-| Qwen3.8-27B Honey | Tool calls right | 87.9% | 85.5% | BFCL V4 non-live, 1,390 calls |
-| Qwen3.6-35B-A3B + SpaceB request layer | Document answers fully correct | 99.4% | 90.2% | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
-| Qwen3.6-35B-A3B + SpaceB request layer | False premises caught | 99.1% | 47.6% | Same GH200 run · 567 answers to questions built on a wrong fact |
-| Gemma-4-26B-A4B + SpaceB request layer | Document answers fully correct | 94.3% | 85.8% | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
-| Gemma-4-26B-A4B + SpaceB request layer | False premises caught | 88.5% | 40.4% | NVIDIA GH200 · 128 people at once |
+| Model | Result | Ours | Official | Gain | Test |
+|:--|:--|--:|--:|:--|:--|
+| Qwen3.8-27B Honey | Wrong answers (2.4× fewer) | 14.8% | 35.9% | 2.4× fewer wrong | SimpleQA, 1,000 questions with a number for an answer |
+| Qwen3.8-27B Honey | Right when it answers (1.7× more accurate) | 21% | 12% | 1.7× more accurate | same test |
+| Qwen3.8-27B Honey | Says “I don't know” instead of guessing | 81% | 59% | +22 pts | same test |
+| Qwen3.8-27B Honey | Tool calls right | 87.9% | 85.5% | +2.4 pts | BFCL V4 non-live, 1,390 calls |
+| Qwen3.6-35B-A3B + SpaceB request layer | Document answers fully correct | 99.4% | 90.2% | +9.2 pts | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
+| Qwen3.6-35B-A3B + SpaceB request layer | False premises caught | 99.1% | 47.6% | +51.5 pts | Same GH200 run · 567 answers to questions built on a wrong fact |
+| Gemma-4-26B-A4B + SpaceB request layer | Document answers fully correct | 94.3% | 85.8% | +8.5 pts | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
+| Gemma-4-26B-A4B + SpaceB request layer | False premises caught | 88.5% | 40.4% | +48.1 pts | NVIDIA GH200 · 128 people at once |
 
 </details>
 
