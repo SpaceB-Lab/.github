@@ -55,7 +55,7 @@ Apple M5 Max (128 GB), the same 4-bit model for every engine (oMLX runs its MLX 
 
 ### Same server, same model, same questions
 
-NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter is better · median of 3 rounds. Every engine is the same vLLM server; SpaceB adds its request layer.
+NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter is better. Every engine is the same vLLM server; SpaceB adds its request layer.
 
 <p align="center">
   <a href="https://spaceb.ai/models.html">
@@ -79,7 +79,7 @@ NVIDIA GH200 · documents · 128 people at once · seconds per person, shorter i
 | | vLLM 0.34 | 63.2 s | 85.8% | 6.81× slower, −8.5 pts |
 | | vLLM 0.34, 850-token thinking budget | 10.5 s | 72.6% | 1.13× slower, −21.7 pts |
 
-2.69× faster than vLLM on Qwen3.6-35B-A3B (1.22× faster than vLLM with a thinking budget) and 6.81× faster on Gemma-4-26B-A4B (1.13×). 3,072 answers per engine over 3 rounds.
+2.69× faster than vLLM on Qwen3.6-35B-A3B (1.22× faster than vLLM with a thinking budget) and 6.81× faster on Gemma-4-26B-A4B (1.13×).
 
 </details>
 
@@ -108,9 +108,9 @@ The official model on one side, ours on the other: same questions, same grader. 
 | Qwen3.8-27B Honey | Right when it answers (1.7× more accurate) | 21% | 12% | 1.7× more accurate | same test |
 | Qwen3.8-27B Honey | Says “I don't know” instead of guessing | 81% | 59% | +22 pts | same test |
 | Qwen3.8-27B Honey | Tool calls right | 87.9% | 85.5% | +2.4 pts | BFCL V4 non-live, 1,390 calls |
-| Qwen3.6-35B-A3B + SpaceB request layer | Document answers fully correct | 99.4% | 90.2% | +9.2 pts | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
-| Qwen3.6-35B-A3B + SpaceB request layer | False premises caught | 99.1% | 47.6% | +51.5 pts | Same GH200 run · 567 answers to questions built on a wrong fact |
-| Gemma-4-26B-A4B + SpaceB request layer | Document answers fully correct | 94.3% | 85.8% | +8.5 pts | NVIDIA GH200 · 128 people at once · 3,072 answers a side, 3 rounds |
+| Qwen3.6-35B-A3B + SpaceB request layer | Document answers fully correct | 99.4% | 90.2% | +9.2 pts | NVIDIA GH200 · documents · 128 people at once |
+| Qwen3.6-35B-A3B + SpaceB request layer | False premises caught | 99.1% | 47.6% | +51.5 pts | NVIDIA GH200 · questions built on a wrong fact |
+| Gemma-4-26B-A4B + SpaceB request layer | Document answers fully correct | 94.3% | 85.8% | +8.5 pts | NVIDIA GH200 · documents · 128 people at once |
 | Gemma-4-26B-A4B + SpaceB request layer | False premises caught | 88.5% | 40.4% | +48.1 pts | NVIDIA GH200 · 128 people at once |
 
 </details>
@@ -159,9 +159,10 @@ Something bigger and better is coming.
 <details>
 <summary><b>How we test</b></summary>
 
-- **1 person:** our one-person race. Each engine runs alone with its own prompts and reply lengths; median of 3 to 6 runs. Qwen3.8-27B Honey at its highest thinking setting.
-- **8 people and up:** everyone sends their own prompt at the same time; the number is total tokens a second for all of them, median of 3 runs. Replies of 300 tokens (Qwen3.5 9B and 4B, Qwen3.8 27B Honey) or 600 tokens (Qwen3.6 35B), temperature 1.
+- **1 person:** our one-person race. Each engine runs alone with its own prompts and reply lengths. Qwen3.8-27B Honey at its highest thinking setting.
+- **8 people and up:** everyone sends their own prompt at the same time; the number is total tokens a second for all of them. Replies of 300 tokens (Qwen3.5 9B and 4B, Qwen3.8 27B Honey) or 600 tokens (Qwen3.6 35B), temperature 1.
 - The same Apple M5 Max (128 GB) and the same 4-bit model for every engine (oMLX runs its MLX 4-bit version).
+- Every number is the median of repeated runs.
 - LM Studio, with its default settings, could not serve 64 people at once in our test (32 on Qwen3.8-27B Honey): the model would not load, or every request failed, so it shows its last working count.
 
 Every result in one table: [spaceb.ai/models.html](https://spaceb.ai/models.html)
