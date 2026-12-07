@@ -3,6 +3,6 @@
 **SpaceB Lab** (Melbourne, Australia) makes open AI models faster and more right on Apple silicon Macs and NVIDIA GPUs. We build on [Splash](https://github.com/incoai/splash), the open engine by incoai.
 
 - **Website:** [spaceb.ai](https://spaceb.ai)
-- **Benchmarks:** [spaceb.ai/models](https://spaceb.ai/models)
+- **Benchmarks:** [spaceb.ai/benchmarks](https://spaceb.ai/benchmarks)
 - **LinkedIn:** [SpaceB Lab](https://www.linkedin.com/company/spaceb-lab/)
 - **Contact:** [hello@spaceb.ai](mailto:hello@spaceb.ai)
