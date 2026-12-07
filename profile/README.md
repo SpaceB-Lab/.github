@@ -1,7 +1,8 @@
-# SpaceB Lab
+<img src="https://raw.githubusercontent.com/SpaceB-Lab/.github/main/profile/spaceb-banner.png" alt="SpaceB Lab: open models, fast and private, on hardware you own" width="100%">
 
-Building proprietary AI software platforms, model training pipelines, and high-efficiency inference infrastructure.
+**SpaceB Lab** (Melbourne, Australia) makes open AI models faster and more right on Apple silicon Macs and NVIDIA GPUs. We build on [Splash](https://github.com/incoai/splash), the open engine by incoai.
 
 - **Website:** [spaceb.ai](https://spaceb.ai)
-- **Contact:** hello@spaceb.ai
-- **Location:** Melbourne, Australia
+- **Benchmarks:** [spaceb.ai/models](https://spaceb.ai/models)
+- **LinkedIn:** [SpaceB Lab](https://www.linkedin.com/company/spaceb-lab/)
+- **Contact:** [hello@spaceb.ai](mailto:hello@spaceb.ai)
