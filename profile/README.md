@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/SpaceB-Lab/.github/main/profile/spaceb-banner.png" alt="SpaceB Lab: open models, fast and private, on hardware you own. NVIDIA Inception Program member." width="100%">
+<img src="https://raw.githubusercontent.com/SpaceB-Lab/.github/main/profile/spaceb-banner.png?v=20261215" alt="SpaceB Lab: open models, fast and private, on hardware you own. NVIDIA Inception Program member." width="100%">
 
 **SpaceB Lab** (Melbourne, Australia) makes open AI models faster and more accurate on Apple silicon Macs and NVIDIA GPUs. We build on [Splash](https://github.com/incoai/splash), the open engine by incoai.
 
